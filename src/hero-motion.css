@@ -1,0 +1,271 @@
+/* The static illustration is complete when motion is disabled. */
+@media (prefers-reduced-motion: no-preference) {
+  .pathway {
+    --cycle: 7.2s 1.4s ease-in-out infinite both;
+  }
+  .pathway .draw {
+    stroke-dasharray: 1;
+    animation: draw-path 1.15s ease-out both;
+  }
+  .record-lead .draw {
+    animation-delay: 0.12s;
+  }
+  .lead-tip {
+    animation: tip-in 0.2s 1.18s ease-out backwards;
+  }
+  @keyframes draw-path {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes tip-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* A shared path() keeps ink and pencil in SVG coordinates at every zoom level. */
+  @supports (offset-path: path('M0 0L1 1')) and (d: path('M0 0L1 1')) {
+    .pathway {
+      --sketch: path('M11 501C19 492 27 486 26 490C25 494 13 506 21 503C28 500 35 491 34 496S33 503 43 496');
+    }
+    .pen-tip {
+      transform: none;
+      offset-path: var(--sketch);
+      offset-anchor: 0 0;
+      offset-rotate: 0deg;
+      animation: write var(--cycle);
+    }
+    #pen-stroke {
+      d: var(--sketch);
+      stroke-dasharray: 1;
+      animation:
+        write var(--cycle),
+        fade-ink var(--cycle);
+    }
+    .pen-lift {
+      animation: lift var(--cycle);
+    }
+    .pen-body {
+      animation: tilt var(--cycle);
+    }
+    @keyframes write {
+      0%,
+      5% {
+        offset-distance: 0%;
+        stroke-dashoffset: 1;
+      }
+      18%,
+      100% {
+        offset-distance: 100%;
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes fade-ink {
+      0%,
+      5% {
+        opacity: 0;
+      }
+      5.5%,
+      19% {
+        opacity: 1;
+      }
+      24%,
+      100% {
+        opacity: 0;
+      }
+    }
+    /* Both ends of the loop park the tip at (24,499). */
+    @keyframes lift {
+      0% {
+        transform: translate(13px, -2px);
+      }
+      2.5% {
+        transform: translate(6px, -7px);
+      }
+      5%,
+      18% {
+        transform: translate(0, 0);
+      }
+      21% {
+        transform: translate(-3px, -8px);
+      }
+      26%,
+      100% {
+        transform: translate(-19px, 3px);
+      }
+    }
+    @keyframes tilt {
+      0%,
+      26%,
+      100% {
+        transform: rotate(-6deg);
+      }
+      5% {
+        transform: rotate(1deg);
+      }
+      10% {
+        transform: rotate(-8deg);
+      }
+      12% {
+        transform: rotate(-3deg);
+      }
+      18%,
+      21% {
+        transform: rotate(-17deg);
+      }
+    }
+  }
+
+  /* The two middle control points are the ends of the tangent through (28,360). */
+  @supports (d: path('M0 0L1 1')) {
+    .pathway .editable-curve {
+      animation:
+        draw-path 1.15s ease-out both,
+        bend var(--cycle);
+    }
+    .tangent {
+      animation: drag-handle var(--cycle);
+    }
+    @keyframes bend {
+      0%,
+      28%,
+      57%,
+      100% {
+        d: path('M164 457C92 473 28 414 28 360C28 306 79 269 119 229');
+      }
+      38%,
+      40% {
+        d: path('M164 457C92 473 14 405 28 360C42 315 79 269 119 229');
+      }
+      50% {
+        d: path('M164 457C92 473 40 422 28 360C16 298 79 269 119 229');
+      }
+    }
+    @keyframes drag-handle {
+      0%,
+      28%,
+      57%,
+      100% {
+        d: path('M28 306L28 414');
+      }
+      38%,
+      40% {
+        d: path('M42 315L14 405');
+      }
+      50% {
+        d: path('M16 298L40 422');
+      }
+    }
+  }
+
+  /* The fingertip meets the connector 32% of the way along its length. */
+  .tap-hand {
+    transform-origin: 14px -5px;
+    animation: tap var(--cycle);
+  }
+  .tap-marks {
+    transform-origin: 425px 431px;
+    animation: click-lines var(--cycle);
+  }
+  .signal {
+    stroke-dasharray: 0.04 1;
+    animation: send-signal var(--cycle);
+  }
+  .record-light,
+  .record-echo {
+    transform-origin: 340.5px 67px;
+  }
+  .record-light {
+    animation: recording var(--cycle);
+  }
+  .record-echo {
+    animation: record-echo var(--cycle);
+  }
+  @keyframes tap {
+    0%,
+    59%,
+    72%,
+    100% {
+      transform: none;
+    }
+    63% {
+      transform: translate(1px, -4px) rotate(3deg);
+    }
+    66%,
+    67% {
+      transform: translate(-8px, 6px) scale(0.94);
+    }
+  }
+  @keyframes click-lines {
+    0%,
+    65%,
+    100% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    66%,
+    68% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    71% {
+      opacity: 0;
+      transform: scale(1.3);
+    }
+  }
+  @keyframes send-signal {
+    0%,
+    66% {
+      stroke-dashoffset: -0.32;
+      opacity: 0;
+    }
+    67% {
+      opacity: 1;
+    }
+    77% {
+      opacity: 1;
+    }
+    79%,
+    100% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+  @keyframes recording {
+    0%,
+    77%,
+    88%,
+    100% {
+      transform: scale(1);
+    }
+    79% {
+      transform: scale(0.8);
+    }
+    82% {
+      transform: scale(1.15);
+    }
+  }
+  @keyframes record-echo {
+    0%,
+    79%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    81% {
+      opacity: 0.6;
+      transform: scale(1.1);
+    }
+    92% {
+      opacity: 0;
+      transform: scale(2.1);
+    }
+  }
+}
