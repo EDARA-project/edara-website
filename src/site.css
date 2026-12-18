@@ -57,7 +57,7 @@ button,
 summary {
   cursor: pointer;
 }
-svg:not(.pathway) {
+svg:not(.pathway, .parrot) {
   width: 21px;
   height: 21px;
   fill: none;
@@ -229,12 +229,41 @@ h1 {
 .ara {
   color: var(--color-red-edara);
 }
-.pathway {
+.pathway,
+.parrot {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+/* The flight starts beyond the right edge of the hero. */
+html:has(.parrot) {
+  overflow-x: clip;
+}
+.parrot {
+  z-index: 4;
+  overflow: visible;
+}
+.parrot .macaw {
+  filter: drop-shadow(0 5px 4px #0e23421e);
+}
+.parrot ellipse {
+  filter: blur(1.7px);
+}
+/* The MirageXR photo starts at 25% of the 620 by 540 viewBox. */
+.parrot > g {
+  transform: translate(562px, 135px);
+}
+@media (min-width: 768px) and (max-width: 1220px) {
+  .parrot > g {
+    transform: translate(557px, 135px) scale(0.96);
+  }
+}
+@media (max-width: 575px) {
+  .parrot > g {
+    transform: translate(544px, 135px) scale(0.85);
+  }
 }
 .bird {
   filter: drop-shadow(0 7px 5px #0e234229);
@@ -293,10 +322,6 @@ h1 {
   .collage .vision span {
     bottom: auto;
     top: 0;
-  }
-  .collage .vision span {
-    right: 0;
-    left: auto;
   }
   .collage .handset span {
     top: 92%;
