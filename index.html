@@ -1,207 +1,660 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" id="start">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EDARA – Educational Augmented Reality Authoring</title>
-  <link rel="icon" type="image/svg+xml" href="EDARA-logo.svg">
-  <link rel="alternate icon" type="image/png" href="edara-logo.png">
-  <!-- Open Graph / LinkedIn & Social Media Preview -->
+  <meta name="description" content="EDARA is an Erasmus+ project helping university teachers create augmented reality learning content through improved authoring tools, instructional design guidelines and AI support.">
+  <link rel="canonical" href="https://edara-project.eu/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://edara-project.eu">
+  <meta property="og:site_name" content="EDARA">
   <meta property="og:title" content="EDARA – Educational Augmented Reality Authoring">
-  <meta property="og:description" content="Advancing Europe’s Digital Education Transformation with AI-Supported AR Learning. Co-funded by the European Union’s Erasmus+ programme.">
-  <meta property="og:image" content="https://edara-project.eu/og-image.png">
+  <meta property="og:description" content="EDARA is an Erasmus+ project helping university teachers create augmented reality learning content through improved authoring tools, instructional design guidelines and AI support.">
+  <meta property="og:url" content="https://edara-project.eu/">
+  <meta property="og:image" content="https://edara-project.eu/public/assets/og-image.png">
+  <meta property="og:image:alt" content="EDARA – Educational Augmented Reality Authoring">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <!--  -->
-  <style>
-    :root {
-      --brand-white: #ffffff;
-      --brand-red: #D32028;
-      --brand-blue: #023572;
-      --text-dark: #1f2937;
-      --bg-light: #f8fafc;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--brand-white);
-      color: var(--text-dark);
-      line-height: 1.7;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* Header Section */
-    header {
-      background-color: var(--brand-white);
-      /*border-bottom: 4px solid var(--brand-blue);*/
-      padding: 2.5rem 1.5rem 0.5rem;
-      text-align: center;
-    }
-
-    .logo-container img {
-      max-width: 280px;
-      height: auto;
-      margin-bottom: 1rem;
-    }
-
-    .project-title {
-      color: var(--brand-blue);
-      font-size: 2.15rem;
-      font-weight: 700;
-      line-height: 1.25;
-      max-width: 780px;
-      margin: 0 auto 0.65rem;
-    }
-
-    .project-subtitle {
-      color: var(--brand-red);
-      font-size: 1.2rem;
-      font-weight: 500;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-
-    /* Main Content Section */
-    main {
-      flex: 1;
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-    }
-
-    .overview-card {
-      background-color: var(--brand-white);
-      border-left: 5px solid var(--brand-red);
-      padding: 1.5rem 2rem;
-      box-shadow: 0 4px 16px rgba(2, 53, 114, 0.08);
-      border-radius: 0 8px 8px 0;
-    }
-
-    h2 {
-      color: var(--brand-blue);
-      font-size: 1.65rem;
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    h2::after {
-      content: "";
-      display: inline-block;
-      width: 40px;
-      height: 3px;
-      background-color: var(--brand-red);
-      margin-left: 0.5rem;
-    }
-
-
-    .overview-card p {
-      font-size: 1.08rem;
-      margin-bottom: 1.25rem;
-      color: var(--text-dark);
-    }
-
-    .overview-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Footer / EU Disclaimer Section */
-    footer {
-      background-color: var(--bg-light);
-      border-top: 2px solid #e2e8f0;
-      padding: 2.5rem 1.5rem;
-      margin-top: auto;
-    }
-
-    .footer-content {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-      text-align: center;
-    }
-
-    .eu-logo {
-      max-width: 240px;
-      height: auto;
-    }
-
-    .disclaimer-text {
-      font-size: 0.95rem;
-      color: #475569;
-      max-width: 680px;
-    }
-
-    .disclaimer-text a {
-      color: var(--brand-blue);
-      font-weight: 600;
-      text-decoration: underline;
-      text-decoration-color: var(--brand-red);
-      text-underline-offset: 3px;
-    }
-
-    .disclaimer-text a:hover {
-      color: var(--brand-red);
-    }
-
-    /* Responsive layout for wider screens */
-    @media (min-width: 640px) {
-      .footer-content {
-        flex-direction: row;
-        text-align: left;
-        justify-content: space-between;
-      }
-    }
-  </style>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="public/assets/EDARA-logo.svg">
+  <link rel="alternate icon" type="image/png" href="public/assets/edara-logo.png">
+  <link rel="stylesheet" href="public/css/styles.css">
+  <script defer src="public/js/site.js"></script>
+  <script defer src="public/js/gallery.js"></script>
 </head>
-<body>
 
-  <header>
-    <div class="logo-container">
-      <img src="edara-logo.png" alt="EDARA Project Logo">
-    </div>
-    <h1 class="project-title">Educational Augmented Reality Authoring</h1>
-    <p class="project-subtitle">Advancing Europe’s Digital Education Transformation with AI-Supported AR Learning</p> 
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap flex items-center justify-between">
+    <a class="brand" href="#start">
+      <img src="public/assets/edara-logo.png" alt="EDARA home" width="600" height="600">
+    </a>
+    <nav id="sections" class="flex items-center" aria-label="On this page">
+      <a href="#project">Project</a>
+      <a href="#tools">AR authoring tools</a>
+      <a href="#partners">Consortium</a>
+      <a href="#team">People</a>
+    </nav>
+    <button id="menu" type="button" aria-label="Sections" aria-expanded="false" aria-controls="sections" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+    </button>
   </header>
 
-  <main>
-    <section class="overview-card">
-      <h2>Project Overview</h2>
-      <p>
-        The project advances Europe’s digital education transformation by enabling educators to design AR learning supported by AI. EDARA strengthens digital readiness through evidence-based pedagogical innovation, enhances digital resilience through interoperable and inclusive authoring tools, and builds capacity by empowering educators across Europe and Ukraine to become confident creators of immersive learning using European open platforms.
-      </p>
-      <p>
-        EDARA will co-design and validate novel pedagogically-grounded AR authoring approaches together with educators. The project will develop and pilot immersive learning materials, evaluate their pedagogical impact, and deliver teacher training. Workshops, pilots and open training will support knowledge exchange and build a community of practice.
-      </p>
-      <p>
-        EDARA will deliver evidence-based methodological guidelines for educational AR authoring, improve 4 AR authoring platforms, produce and pilot materials, evaluate their pedagogical impact and publish them as OERs.
-      </p>
+  <main id="main">
+
+    <section class="wrap hero grid items-center" aria-label="Introduction">
+      <div class="intro">
+        <p class="programme">Erasmus+ project <span>2026–2029</span></p>
+        <h1><span class="ed">Ed</span>ucational <br><span class="ara">A</span>ugmented <span class="ara">R</span>eality <br><span class="ara">A</span>uthoring</h1>
+        <p class="lede">How can university teachers create their own AR learning content? To answer this question, we’re enhancing four existing European AR authoring tools and developing instructional design guidelines.</p>
+        <div class="choices flex items-center">
+          <a class="primary inline-flex items-center gap-4" href="#project">About the project
+            <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+          </a>
+          <a class="secondary inline-flex items-center gap-2" href="#tools">Explore the tools
+            <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="collage">
+        <svg class="pathway" aria-hidden="true" viewBox="0 0 620 540" fill="none" stroke="#023572" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <path id="record-path" pathLength="1" d="M543 386C562 479 414 493 414 388C414 309 455 210 424 132C411 99 396 81 375 75"/>
+            <marker id="handle" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="5" refY="5">
+              <circle cx="5" cy="5" r="3.5" stroke-width="1.6" fill="white"/>
+            </marker>
+          </defs>
+          <g class="curve-tool">
+            <path class="draw editable-curve" pathLength="1" d="M164 457C92 473 28 414 28 360C28 306 79 269 119 229"/>
+            <path class="tangent" d="M28 306L28 414" stroke="#5983b1" stroke-width="1.6" marker-start="url(#handle)" marker-end="url(#handle)"/>
+            <path d="M22 354h12v12H22z" fill="#fff" stroke-width="2.4"/>
+          </g>
+          <g class="record-lead">
+            <use class="draw" href="#record-path"/>
+            <use class="signal" href="#record-path" stroke-width="5" stroke="#3074b7" opacity="0"/>
+            <path class="lead-tip" d="M386 71 375 75 382 84"/>
+          </g>
+          <path d="M330 44h-13v13m34-13h13v13m-47 20v13h13m34-13v13h-13"/>
+          <circle class="record-echo" cx="340.5" cy="67" r="9" stroke="#d32028" stroke-width="1.5" opacity="0"/>
+          <circle class="record-light" cx="340.5" cy="67" r="9" stroke="none" fill="#d32028"/>
+          <path class="tap-marks" d="M417 432l-6 1m16-11 1-7m6 11 5-4"/>
+          <g transform="translate(419 430)">
+            <g class="tap-hand">
+              <path transform="rotate(-17)" fill="white" d="M11 42C9 35 6 34 1 26c-4-7 2-10 6-6l4 4V3a4 4 0 0 1 8 0v13-4a4 4 0 0 1 8 0v5-2a4 4 0 0 1 8 0v5-1.6c0-5.3 7.5-5 7.5.4v7.5c0 6-4 10-5 15.7Z"/>
+            </g>
+          </g>
+          <path id="pen-stroke" stroke-width="2.2" pathLength="1" opacity="0"/>
+          <g class="pen-lift">
+            <g class="pen-tip" transform="translate(24 499)">
+              <g class="pen-body" transform="rotate(-6)">
+                <path fill="white" d="m0 0 4-12L32-40q3-3 6 0l3 3q3 3 0 6L13-3Z"/>
+                <path d="m4-12 9 9m15-33 9 9M9-7 32-31M1 0l5-1-3-4"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <img class="bird" src="public/assets/parrot.svg" alt="">
+        <a href="#artutor" class="photo turbine">
+          <img src="public/assets/tools/artutor/turbine.jpg" alt="A phone reveals the model inside a hydroelectric turbine.">
+          <span>ARTutor <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span>
+        </a>
+        <a href="#miragexr" class="photo vision">
+          <img src="public/assets/tools/miragexr/aircraft.jpg" alt="A virtual instructor shows where to start beside an aircraft.">
+          <span>MirageXR <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span>
+        </a>
+        <a href="#smartorials" class="photo care">
+          <img src="public/assets/tools/smartorials/nursing.png" alt="A nurse follows a tutorial on smart glasses while practising on a mannequin.">
+          <span>smARtorials <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span>
+        </a>
+        <a href="#trainar" class="photo handset">
+          <img src="public/assets/tools/trainar/coffee-hint.png" alt="An instructor offers a hint over the coffee-making scene.">
+          <span>TrainAR <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span>
+        </a>
+      </div>
     </section>
+    <div class="funding band">
+      <div class="support">
+        <div class="wrap flex items-center justify-between">
+          <div class="ack flex items-center">
+            <img src="public/assets/EN_Co-fundedbytheEU_RGB_POS.png" alt="Co-funded by the European Union" width="4119" height="919">
+            <p>EDARA is co-funded by the European Union’s Erasmus+ programme under grant agreement <a href="https://erasmus-plus.ec.europa.eu/projects/search/details/2026-1-NO01-KA220-HED-000462029">2026-1-NO01-KA220-HED-000462029</a>.</p>
+          </div>
+          <div class="facts flex items-center justify-between">
+            <details class="fact partners">
+              <summary><span>7</span> partners<svg aria-hidden="true" viewBox="0 0 18 18"><path d="m4 7 5 5 5-5"/></svg></summary>
+              <div class="panel">
+                <a href="#ntnu">Norwegian University of Science and Technology</a>
+                <a href="#wekit">WEKIT Experience Capturing Solutions Limited</a>
+                <a href="#hsel">University of Applied Sciences Emden/Leer</a>
+                <a href="#ude">University of Duisburg-Essen</a>
+                <a href="#duth">Democritus University of Thrace</a>
+                <a href="#uom">University of Macedonia</a>
+                <a href="#lntu">Lutsk National Technical University</a>
+              </div>
+            </details>
+            <span class="join">in</span>
+            <details class="fact countries">
+              <summary><span>5</span> countries<svg aria-hidden="true" viewBox="0 0 18 18"><path d="m4 7 5 5 5-5"/></svg></summary>
+              <div class="panel">
+                <div><strong>Germany</strong>
+                  <a href="#hsel">University of Applied Sciences Emden/Leer</a>
+                  <a href="#ude">University of Duisburg-Essen</a>
+                </div>
+                <div><strong>Greece</strong>
+                  <a href="#duth">Democritus University of Thrace</a>
+                  <a href="#uom">University of Macedonia</a>
+                </div>
+                <div><strong>Ireland</strong>
+                  <a href="#wekit">WEKIT Experience Capturing Solutions Limited</a>
+                </div>
+                <div><strong>Norway</strong>
+                  <a href="#ntnu">Norwegian University of Science and Technology</a>
+                </div>
+                <div><strong>Ukraine</strong>
+                  <a href="#lntu">Lutsk National Technical University</a>
+                </div>
+              </div>
+            </details>
+            <span class="join">with</span>
+            <details class="fact tools">
+              <summary><span>4</span> AR authoring tools<svg aria-hidden="true" viewBox="0 0 18 18"><path d="m4 7 5 5 5-5"/></svg></summary>
+              <div class="panel">
+                <a href="#miragexr">MirageXR
+                  <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+                </a>
+                <a href="#trainar">TrainAR
+                  <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+                </a>
+                <a href="#artutor">ARTutor
+                  <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+                </a>
+                <a href="#smartorials">smARtorials
+                  <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+                </a>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+      <a class="next" href="#project" aria-label="Scroll to the project">
+        <svg aria-hidden="true" viewBox="0 0 28 20"><path d="m5 5 9 9 9-9"/></svg>
+      </a>
+    </div>
+
+    <section id="project" class="wrap space">
+      <div class="story grid">
+        <h2>What makes AR content creation difficult?</h2>
+        <div>
+          <p>Augmented reality (AR) has many uses in education. It can help students learn languages in context, visualise complex structures and practise procedures. Yet its use in everyday university teaching remains limited.</p>
+          <p>A major barrier is the lack of suitable AR content. Ready-made applications cover a limited range of topics, and teachers often cannot adapt the content to their course objectives or their students’ prior knowledge. With <em>AR authoring tools</em>, teachers can create and adapt their own learning materials without programming knowledge.</p>
+        </div>
+      </div>
+      <div class="story grid">
+        <h2>What we plan to do</h2>
+        <div>
+          <p>EDARA builds on four existing European AR authoring tools. Together with university teachers, students and learning designers, we’re investigating how generative AI can reduce the time and effort needed to create AR activities and help teachers design more effective instruction for their own courses.</p>
+          <p>In design workshops, we identify teachers’ needs and use their feedback to improve our tools. In pilot courses, we’ll evaluate how much effort authoring requires and how well the resulting activities help students reach learning goals. Our findings will inform one of EDARA’s main contributions, a set of tool-independent design guidelines for the next generation of AI-enabled educational AR authoring tools.</p>
+        </div>
+      </div>
+    </section>
+    <div class="tools-section band">
+      <section id="tools" class="wrap space">
+        <h2>Our AR Authoring Tools</h2>
+        <p class="sub">The universities and industry partners we brought together in EDARA include the teams behind four AR authoring tools developed in earlier research projects. We deliberately chose tools that support different teaching methods, authoring workflows and devices. Drawing on different perspectives helps us identify which design principles apply across tools and where teachers need guidance tailored to a particular subject, teaching method or device.</p>
+        <div class="tools-grid grid md:grid-cols-2 gap-6">
+
+          <article id="miragexr">
+            <div class="tool-head flex justify-between items-center">
+              <h3>MirageXR</h3>
+              <div class="credit"><b class="sr-only">EDARA partner institutions, </b><span>WEKIT Experience Capturing Solutions Limited</span> <span>Norwegian University of Science and Technology</span></div>
+            </div>
+            <p>MirageXR lets teachers use a tablet to pin instructions to equipment. In aircraft maintenance, for example, trainees can follow each step hands-free on Apple Vision Pro.</p>
+            <div class="gallery" data-images="MirageXR">
+              <a class="stage" href="public/assets/tools/miragexr/aircraft.jpg" data-id="aircraft" aria-label="Enlarge MirageXR image. A virtual instructor introduces the aircraft maintenance exercise.">
+                <img class="cover" src="public/assets/tools/miragexr/aircraft.jpg" loading="lazy" alt="A virtual instructor introduces the aircraft maintenance exercise.">
+                <img aria-hidden="true" alt="" class="hardware" src="public/assets/devices/vision-pro.png" loading="lazy">
+              </a>
+              <div class="film-row">
+                <div class="film" role="group" aria-label="MirageXR images">
+                  <a data-view data-fit="cover" data-id="aircraft" href="public/assets/tools/miragexr/aircraft.jpg"
+                     aria-label="View 1 of 5. A virtual instructor introduces the aircraft maintenance exercise.">
+                    <img class="cover" src="public/assets/tools/miragexr/aircraft.jpg" loading="lazy"
+                         alt="A virtual instructor introduces the aircraft maintenance exercise.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="rover" href="public/assets/tools/miragexr/rover.jpg"
+                     aria-label="View 2 of 5. An author positions a lubrication instruction on a virtual rover.">
+                    <img class="contain" src="public/assets/tools/miragexr/rover.jpg" loading="lazy"
+                         alt="An author positions a lubrication instruction on a virtual rover.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="lesson-steps" href="public/assets/tools/miragexr/lesson-steps.jpg"
+                     aria-label="View 3 of 5. An author divides a lesson into steps, places a task station and adds a demonstration.">
+                    <img class="contain" src="public/assets/tools/miragexr/lesson-steps.jpg" loading="lazy"
+                         alt="An author divides a lesson into steps, places a task station and adds a demonstration.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="electronics" href="public/assets/tools/miragexr/electronics.png"
+                     aria-label="View 4 of 5. The lesson editor lists the steps for assembling an electronic circuit.">
+                    <img class="contain" src="public/assets/tools/miragexr/electronics.png" loading="lazy"
+                         alt="The lesson editor lists the steps for assembling an electronic circuit.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="cockpit" href="public/assets/tools/miragexr/cockpit.jpg"
+                     aria-label="View 5 of 5. Two markers identify the relevant controls in the cockpit.">
+                    <img class="contain" src="public/assets/tools/miragexr/cockpit.jpg" loading="lazy"
+                         alt="Two markers identify the relevant controls in the cockpit.">
+                  </a>
+                </div>
+                <button class="expand" type="button" aria-label="Enlarge MirageXR image" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <output class="sr-only" aria-label="Image number"></output>
+              </div>
+            </div>
+            <div class="resources flex flex-wrap" aria-label="MirageXR resources">
+              <a href="https://wekit-ecs.com/miragexr/" aria-label="MirageXR Website">Website
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://wekit-ecs.com/use-cases/" aria-label="MirageXR Use cases">Use cases
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://github.com/WEKIT-ECS/MIRAGE-XR" aria-label="MirageXR GitHub">GitHub
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article id="trainar">
+            <div class="tool-head flex justify-between items-center">
+              <h3>TrainAR</h3>
+              <div class="credit"><b class="sr-only">EDARA partner institutions, </b><span>University of Applied Sciences Emden/Leer</span></div>
+            </div>
+            <p>TrainAR is an open-source Unity extension for procedural training on smartphones. On a desktop, teachers use visual scripting to model tasks such as engine assembly.</p>
+            <div class="gallery" data-images="TrainAR">
+              <a class="stage" href="public/assets/tools/trainar/editor-and-phone.png" data-id="editor-and-phone" aria-label="Enlarge TrainAR image. The TrainAR editor in Unity and the resulting app on a phone.">
+                <img class="contain" src="public/assets/tools/trainar/editor-and-phone.png" loading="lazy" alt="The TrainAR editor in Unity and the resulting app on a phone.">
+              </a>
+              <div class="film-row">
+                <div class="film" role="group" aria-label="TrainAR images">
+                  <a data-view data-fit="contain" data-id="editor-and-phone" href="public/assets/tools/trainar/editor-and-phone.png"
+                     aria-label="View 1 of 5. The TrainAR editor in Unity and the resulting app on a phone.">
+                    <img class="contain" src="public/assets/tools/trainar/editor-and-phone.png" loading="lazy"
+                         alt="The TrainAR editor in Unity and the resulting app on a phone.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="workspace" href="public/assets/tools/trainar/workspace.png"
+                     aria-label="View 2 of 5. The TrainAR workspace for creating a new training. Blue marks the Scene, red the Stateflow and green the Trainings tab.">
+                    <img class="contain" src="public/assets/tools/trainar/workspace.png" loading="lazy"
+                         alt="The TrainAR workspace for creating a new training. Blue marks the Scene, red the Stateflow and green the Trainings tab.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="action-node" href="public/assets/tools/trainar/action-node.png"
+                     aria-label="View 3 of 5. An Action node sends the learner to different feedback depending on whether they select the correct object.">
+                    <img class="contain" src="public/assets/tools/trainar/action-node.png" loading="lazy"
+                         alt="An Action node sends the learner to different feedback depending on whether they select the correct object.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="coffee" href="public/assets/tools/trainar/coffee.png"
+                     aria-label="View 4 of 5. Three views of the TrainAR coffee exercise on a smartphone. The learner interacts with the coffee pot, grabs the spoon and measures out coffee.">
+                    <img class="contain" src="public/assets/tools/trainar/coffee.png" loading="lazy"
+                         alt="Three views of the TrainAR coffee exercise on a smartphone. The learner interacts with the coffee pot, grabs the spoon and measures out coffee.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="examples" href="public/assets/tools/trainar/examples.png"
+                     aria-label="View 5 of 5. Ten TrainAR examples, including clinical practice, object assembly and the coffee exercise.">
+                    <img class="contain" src="public/assets/tools/trainar/examples.png" loading="lazy"
+                         alt="Ten TrainAR examples, including clinical practice, object assembly and the coffee exercise.">
+                  </a>
+                </div>
+                <button class="expand" type="button" aria-label="Enlarge TrainAR image" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <output class="sr-only" aria-label="Image number"></output>
+              </div>
+            </div>
+            <div class="resources flex flex-wrap" aria-label="TrainAR resources">
+              <a href="https://mixality.de/trainar/" aria-label="TrainAR Website">Website
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://www.youtube.com/watch?v=OjIrRynK67o" aria-label="TrainAR Demo video, 90 seconds">Demo
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://jblattgerste.github.io/TrainAR/manual/GettingStarted.html" aria-label="TrainAR Guide">Guide
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://github.com/jblattgerste/TrainAR" aria-label="TrainAR GitHub">GitHub
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article id="artutor">
+            <div class="tool-head flex justify-between items-center">
+              <h3>ARTutor</h3>
+              <div class="credit"><b class="sr-only">EDARA partner institutions, </b><span>Democritus University of Thrace</span></div>
+            </div>
+            <p>ARTutor lets teachers add AR to PDFs in a web editor without coding. For example, students can scan a printed diagram with a phone or tablet to explore a turbine in 3D.</p>
+            <div class="gallery" data-images="ARTutor">
+              <a class="stage" href="public/assets/tools/artutor/editor-and-app.svg" data-id="editor-and-app" aria-label="Enlarge ARTutor image. Two ARTutor examples. The desktop editor shows a solar system. A phone shows Big Ben above a printed page.">
+                <img class="contain" src="public/assets/tools/artutor/editor-and-app.svg" loading="lazy" alt="Two ARTutor examples. The desktop editor shows a solar system. A phone shows Big Ben above a printed page.">
+              </a>
+              <div class="film-row">
+                <div class="film" role="group" aria-label="ARTutor images">
+                  <a data-view data-fit="contain" data-id="editor-and-app" href="public/assets/tools/artutor/editor-and-app.svg"
+                     aria-label="View 1 of 5. Two ARTutor examples. The desktop editor shows a solar system. A phone shows Big Ben above a printed page.">
+                    <img class="contain" src="public/assets/tools/artutor/editor-and-app.svg" loading="lazy"
+                         alt="Two ARTutor examples. The desktop editor shows a solar system. A phone shows Big Ben above a printed page.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="editor" href="public/assets/tools/artutor/editor.png"
+                     aria-label="View 2 of 5. The editor places 3D objects and a question above an image target.">
+                    <img class="contain" src="public/assets/tools/artutor/editor.png" loading="lazy"
+                         alt="The editor places 3D objects and a question above an image target.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="big-ben" href="public/assets/tools/artutor/big-ben.webp"
+                     aria-label="View 3 of 5. A model of Big Ben appears on a printed page in a 2018 example.">
+                    <img class="contain" src="public/assets/tools/artutor/big-ben.webp" loading="lazy"
+                         alt="A model of Big Ben appears on a printed page in a 2018 example.">
+                  </a>
+                  <a data-view data-fit="cover" data-id="turbine" href="public/assets/tools/artutor/turbine.jpg"
+                     aria-label="View 4 of 5. A phone reveals the model inside a hydroelectric turbine.">
+                    <img class="cover" src="public/assets/tools/artutor/turbine.jpg" loading="lazy"
+                         alt="A phone reveals the model inside a hydroelectric turbine.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="escape-room" href="public/assets/tools/artutor/escape-room.jpg"
+                     aria-label="View 5 of 5. A portrait appears on a phone during an educational escape room activity.">
+                    <img class="contain" src="public/assets/tools/artutor/escape-room.jpg" loading="lazy"
+                         alt="A portrait appears on a phone during an educational escape room activity.">
+                  </a>
+                </div>
+                <button class="expand" type="button" aria-label="Enlarge ARTutor image" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <output class="sr-only" aria-label="Image number"></output>
+              </div>
+            </div>
+            <div class="resources flex flex-wrap" aria-label="ARTutor resources">
+              <a href="https://artutor.cs.duth.gr/home/" aria-label="ARTutor Website">Website
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://artutor.cs.duth.gr/support/" aria-label="ARTutor Tutorials">Tutorials
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://artutor.cs.duth.gr/betterdocs-category/english-guide/" aria-label="ARTutor User guide">User guide
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article id="smartorials">
+            <div class="tool-head flex justify-between items-center">
+              <h3>smARtorials</h3>
+              <div class="credit"><b class="sr-only">EDARA partner institutions, </b><span>University of Duisburg-Essen</span></div>
+            </div>
+            <p>With smARtorials, instructors record first-person videos on smart glasses. Nursing students, for example, can replay each step hands-free as they practise on a mannequin.</p>
+            <div class="gallery" data-images="smARtorials">
+              <a class="stage" href="public/assets/tools/smartorials/maintenance.png" data-id="maintenance" aria-label="Enlarge smARtorials image. A learner wearing smart glasses follows a printer maintenance demonstration.">
+                <img class="cover" src="public/assets/tools/smartorials/maintenance.png" loading="lazy" alt="A learner wearing smart glasses follows a printer maintenance demonstration.">
+                <img aria-hidden="true" alt="" class="hardware" src="public/assets/devices/smart-glasses.png" loading="lazy">
+              </a>
+              <div class="film-row">
+                <div class="film" role="group" aria-label="smARtorials images">
+                  <a data-view data-fit="cover" data-id="maintenance" href="public/assets/tools/smartorials/maintenance.png"
+                     aria-label="View 1 of 5. A learner wearing smart glasses follows a printer maintenance demonstration.">
+                    <img class="cover" src="public/assets/tools/smartorials/maintenance.png" loading="lazy"
+                         alt="A learner wearing smart glasses follows a printer maintenance demonstration.">
+                  </a>
+                  <a data-view data-fit="cover" data-id="nursing" href="public/assets/tools/smartorials/nursing.png"
+                     aria-label="View 2 of 5. A nurse follows a tutorial while practising a procedure on a mannequin.">
+                    <img class="cover" src="public/assets/tools/smartorials/nursing.png" loading="lazy"
+                         alt="A nurse follows a tutorial while practising a procedure on a mannequin.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="preparation" href="public/assets/tools/smartorials/preparation.jpg"
+                     aria-label="View 3 of 5. A preparation form and a set of cards help a caregiver plan a recording.">
+                    <img class="contain" src="public/assets/tools/smartorials/preparation.jpg" loading="lazy"
+                         alt="A preparation form and a set of cards help a caregiver plan a recording.">
+                  </a>
+                  <a data-view data-fit="cover" data-id="recording" href="public/assets/tools/smartorials/recording.png"
+                     aria-label="View 4 of 5. An employee records a tutorial at a production workstation.">
+                    <img class="cover" src="public/assets/tools/smartorials/recording.png" loading="lazy"
+                         alt="An employee records a tutorial at a production workstation.">
+                  </a>
+                  <a data-view data-fit="contain" data-id="first-person" href="public/assets/tools/smartorials/examples.jpg"
+                     aria-label="View 5 of 5. Two recordings show the wearer’s view during a bandage change and a factory procedure.">
+                    <img class="contain" src="public/assets/tools/smartorials/examples.jpg" loading="lazy"
+                         alt="Two recordings show the wearer’s view during a bandage change and a factory procedure.">
+                  </a>
+                </div>
+                <button class="expand" type="button" aria-label="Enlarge smARtorials image" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <output class="sr-only" aria-label="Image number"></output>
+              </div>
+            </div>
+            <div class="resources flex flex-wrap" aria-label="smARtorials resources">
+              <a href="https://www.uni-due.de/interaktivesysteme/smartorials_en" aria-label="smARtorials Website">Website
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://doi.org/10.48340/ihc2023_p011" aria-label="smARtorials Healthcare study">Healthcare study
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00082232/SmArtorials_Abschlussbericht.pdf" aria-label="smARtorials Report (DE) – Project report in German (PDF)">Report (DE)
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section id="partners" class="wrap space">
+      <div class="group grid items-center">
+        <div>
+          <div class="programme update">Latest project update <span><time datetime="2026-10">October 2026</time></span></div>
+          <h2>The EDARA consortium</h2>
+          <p>Coordinated by the Norwegian University of Science and Technology (NTNU), EDARA brings together educators, researchers and software developers from seven organisations in Norway, Ireland, Greece, Germany&nbsp;and&nbsp;Ukraine.</p>
+          <p>From 11 to 13 October 2026, the University of Macedonia hosted our first expert workshop in Thessaloniki. We tested each other’s AR tools and discussed current challenges and opportunities for AI-assisted AR authoring. Students and educators tried the tools in participatory design workshops. We collected their feedback through questionnaires and focus group interviews.</p>
+          <div class="reports flex flex-wrap items-baseline">
+            <h3>Read about the workshop:</h3>
+            <div class="report-links flex flex-wrap">
+              <a href="https://mixality.de/2026/10/exciting-first-edara-ar-authoring-expert-workshop-in-thessaloniki/">Mixality Lab
+                <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <a href="https://aetma.gr/en/news/1st-edara-ar-authoring-expert-workshop-in-thessaloniki-a8a56a1b/">AETMA Lab
+                <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <figure>
+          <img loading="lazy" width="1377" height="777" src="public/assets/workshop/thessaloniki.jpg" alt="The EDARA workshop group at the University of Macedonia in Thessaloniki.">
+          <figcaption>EDARA’s first AR authoring expert workshop, Thessaloniki, 11–13 October 2026. Photo via <a href="https://aetma.gr/en/news/1st-edara-ar-authoring-expert-workshop-in-thessaloniki-a8a56a1b/">AETMA Lab</a>.</figcaption>
+        </figure>
+      </div>
+      <ul class="logos flex items-center justify-between" aria-label="Partner organisations">
+        <li id="ntnu">
+          <a href="https://www.ntnu.edu/" title="Norwegian University of Science and Technology, Norway">
+            <img src="public/assets/partners/ntnu.svg" loading="lazy" alt="Norwegian University of Science and Technology, Norway">
+          </a>
+        </li>
+        <li id="wekit">
+          <a href="https://wekit-ecs.com/" title="WEKIT Experience Capturing Solutions Limited, Ireland">
+            <img src="public/assets/partners/wekit.png" loading="lazy" alt="WEKIT Experience Capturing Solutions Limited, Ireland">
+          </a>
+        </li>
+        <li id="hsel">
+          <a href="https://www.hs-emden-leer.de/en/" title="University of Applied Sciences Emden/Leer, Germany">
+            <img src="public/assets/partners/hsel.png" loading="lazy" alt="University of Applied Sciences Emden/Leer, Germany">
+          </a>
+        </li>
+        <li id="ude">
+          <a href="https://www.uni-due.de/en/" title="University of Duisburg-Essen, Germany">
+            <img src="public/assets/partners/ude.svg" loading="lazy" alt="University of Duisburg-Essen, Germany">
+          </a>
+        </li>
+        <li id="duth">
+          <a href="https://duth.gr/en/" title="Democritus University of Thrace, Greece">
+            <img src="public/assets/partners/duth.png" loading="lazy" alt="Democritus University of Thrace, Greece">
+          </a>
+        </li>
+        <li id="uom">
+          <a href="https://www.uom.gr/en" title="University of Macedonia, Greece">
+            <img src="public/assets/partners/uom.svg" loading="lazy" alt="University of Macedonia, Greece">
+          </a>
+        </li>
+        <li id="lntu">
+          <a href="https://lntu.edu.ua/en" title="Lutsk National Technical University, Ukraine">
+            <img src="public/assets/partners/lntu.svg" loading="lazy" alt="Lutsk National Technical University, Ukraine">
+          </a>
+        </li>
+      </ul>
+    </section>
+    <div class="people-section band">
+      <section class="wrap space" id="team">
+        <div class="team-heading flex items-center justify-between">
+          <h2>People</h2>
+          <div class="filter" hidden>
+            <label for="institution" class="sr-only">Filter by institution</label>
+            <select id="institution">
+              <option value="all">All institutions</option>
+              <option value="ntnu">Norwegian University of Science and Technology</option>
+              <option value="wekit">WEKIT Experience Capturing Solutions Limited</option>
+              <option value="hsel">University of Applied Sciences Emden/Leer</option>
+              <option value="ude">University of Duisburg-Essen</option>
+              <option value="duth">Democritus University of Thrace</option>
+              <option value="uom">University of Macedonia</option>
+              <option value="lntu">Lutsk National Technical University</option>
+            </select>
+            <span class="filter-label" aria-hidden="true">All institutions</span>
+            <svg aria-hidden="true" viewBox="0 0 18 18"><path d="m4 7 5 5 5-5"/></svg>
+            <span class="sr-only" aria-live="polite" id="result-count"></span>
+          </div>
+        </div>
+        <div class="profiles grid grid-cols-2 md:grid-cols-4">
+          <a class="profile mikhail" href="https://www.ntnu.edu/employees/mikhail.fominykh" data-institution="ntnu">
+            <div><img src="public/assets/people/mikhail.jpg" loading="lazy" alt=""></div>
+            <h3>Mikhail Fominykh <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>Norwegian University of Science and Technology</p>
+          </a>
+          <a class="profile fridolin" href="https://wekit-ecs.com/team/" data-institution="wekit">
+            <div><img src="public/assets/people/fridolin.jpg" loading="lazy" alt=""></div>
+            <h3>Fridolin Wild <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>WEKIT Experience Capturing Solutions Limited</p>
+          </a>
+          <a class="profile maria" href="https://smile.uom.gr/dr-maria-perifanou/" data-institution="uom">
+            <div><img src="public/assets/people/maria.png" loading="lazy" alt=""></div>
+            <h3>Maria Perifanou <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>University of Macedonia</p>
+          </a>
+          <a class="profile jonas" href="https://mixality.de/sciencex_teams/jonas-blattgerste/" data-institution="hsel">
+            <div><img src="public/assets/people/jonas.jpg" loading="lazy" alt=""></div>
+            <h3>Jonas Blattgerste <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>University of Applied Sciences Emden/Leer</p>
+          </a>
+          <a class="profile olha" href="https://e.lntu.edu.ua/teachers/melnichukolgavasilivna" data-institution="lntu">
+            <div><img src="public/assets/people/olha.jpg" loading="lazy" alt=""></div>
+            <h3>Olha Melnychuk <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>Lutsk National Technical University</p>
+          </a>
+          <a class="profile ioannis" href="https://aetma.gr/en/members/#ioannis-kazanidis" data-institution="duth">
+            <div><img src="public/assets/people/ioannis.jpg" loading="lazy" alt=""></div>
+            <h3>Ioannis Kazanidis <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>Democritus University of Thrace</p>
+          </a>
+          <a class="profile konstantinos" href="https://aetma.gr/en/members/#konstantinos-anastasiou" data-institution="duth">
+            <div><img src="public/assets/people/konstantinos.jpg" loading="lazy" alt=""></div>
+            <h3>Konstantinos Anastasiou <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>Democritus University of Thrace</p>
+          </a>
+          <a class="profile thies" href="https://mixality.de/sciencex_teams/prof-dr-thies-pfeiffer/" data-institution="hsel">
+            <div><img src="public/assets/people/thies.webp" loading="lazy" alt=""></div>
+            <h3>Thies Pfeiffer <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>University of Applied Sciences Emden/Leer</p>
+          </a>
+          <a class="profile stephan" href="https://wekit-ecs.com/team/" data-institution="wekit">
+            <div><img src="public/assets/people/stephan.jpg" loading="lazy" alt=""></div>
+            <h3>Stephan Pascal <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>WEKIT Experience Capturing Solutions Limited</p>
+          </a>
+          <a class="profile mykola" href="https://e.lntu.edu.ua/teachers/melnichukmikoladmitrovich" data-institution="lntu">
+            <div><img src="public/assets/people/mykola.jpg" loading="lazy" alt=""></div>
+            <h3>Mykola Melnychuk <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>Lutsk National Technical University</p>
+          </a>
+          <a class="profile michael" href="https://www.uni-due.de/interaktivesysteme/mp_en" data-institution="ude">
+            <div><img src="public/assets/people/michael.png" loading="lazy" alt=""></div>
+            <h3>Michael Prilla <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>University of Duisburg-Essen</p>
+          </a>
+          <a class="profile larissa" href="https://www.uni-due.de/interaktivesysteme/ls_en" data-institution="ude">
+            <div><img src="public/assets/people/larissa.png" loading="lazy" alt=""></div>
+            <h3>Larissa Schäfer <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>University of Duisburg-Essen</p>
+          </a>
+          <a class="profile anastasios" href="https://smile.uom.gr/prof-anastasios-a-economides/" data-institution="uom">
+            <div><img src="public/assets/people/anastasios.png" loading="lazy" alt=""></div>
+            <h3>Anastasios A. Economides <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>University of Macedonia</p>
+          </a>
+          <a class="profile ekaterina" href="https://www.ntnu.edu/employees/ekaterip" data-institution="ntnu">
+            <div><img src="public/assets/people/ekaterina.jpg" loading="lazy" alt=""></div>
+            <h3>Ekaterina Prasolova-Førland <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+            <p>Norwegian University of Science and Technology</p>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <div class="footer-content">
-      <img class="eu-logo" src="EN_Co-fundedbytheEU_RGB_POS.png" alt="Co-funded by the European Union">
-      <p class="disclaimer-text">
-        The EDARA project has received funding from the European Union’s Erasmus Plus programme, grant agreement 
-        <a href="https://erasmus-plus.ec.europa.eu/projects/search/details/2026-1-NO01-KA220-HED-000462029" target="_blank" rel="noopener noreferrer">2026-1-NO01-KA220-HED-000462029</a>.
-      </p>
+    <div class="wrap">
+      <div class="foot-top">
+        <a class="brand" href="#start">
+          <img src="public/assets/edara-logo.png" width="600" height="600" alt="EDARA home">
+        </a>
+        <div class="foot-links">
+          <a href="information.html#imprint">Imprint</a>
+          <a href="information.html#privacy">Privacy</a>
+          <a href="information.html#contact">Contact</a>
+        </div>
+        <a class="top-link inline-flex items-center gap-2" href="#start">Back to top
+          <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
+  <dialog id="viewer" aria-label="Image viewer">
+    <div class="viewer-shell">
+      <div class="viewer-bar">
+        <strong></strong>
+        <button type="button" class="dismiss" aria-label="Close image" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg>
+        </button>
+      </div>
+      <div class="viewer-stage"></div>
+      <div class="viewer-bar">
+        <div class="viewer-copy" aria-live="polite" aria-atomic="true"></div>
+        <div class="viewer-nav">
+          <button type="button" class="previous" aria-label="Previous image">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <span class="position"></span>
+          <button type="button" class="following" aria-label="Next image">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="trainar-legend">
+    <div class="legend">
+      <span>
+        <i class="scene"></i><b>Blue</b> Position objects in the Scene.
+      </span>
+      <span>
+        <i class="state"></i><b>Red</b> Connect steps in the Stateflow.
+      </span>
+      <span>
+        <i class="trainings"></i><b>Green</b> Manage exercises in the Trainings tab.
+      </span>
+    </div>
+  </template>
 </body>
+
 </html>

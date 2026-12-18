@@ -1,0 +1,39 @@
+@import "tailwindcss" source(none);
+
+/* Keep the scan limited to files that ship with the website. */
+@source "../index.html";
+@source "../information.html";
+
+@theme {
+  --color-navy: #023572;
+  --color-red-edara: #d32028;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-rule: var(--rule);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --surface: #fff;
+    --ink: #101d31;
+    --muted: #505b6c;
+    --accent: var(--color-red-edara);
+    --rule: #dfe3e9;
+  }
+
+  body {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}

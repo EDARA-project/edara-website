@@ -1,0 +1,12 @@
+{
+  "name": "edara-website",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i ./src/site.css -o ./public/css/styles.css --watch",
+    "build": "tailwindcss -i ./src/site.css -o ./public/css/styles.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

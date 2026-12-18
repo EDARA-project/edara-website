@@ -1,0 +1,17 @@
+# Local files
+/.local/
+AGENTS.md
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Dependencies and build caches
+node_modules/
+dist/
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
